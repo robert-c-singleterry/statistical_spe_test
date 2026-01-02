@@ -1,0 +1,25 @@
+name = "statistical_spe_test"
+version = "0.0.1"
+license = "FREE"
+author = ["Robert Singleterry"]
+maintainer = "robert.c.singleterry@gmail.com"
+copyright = "2024 Robert Singleterry"
+
+[[test]]
+name = "test"
+source-dir = "test"
+main = "test.f90"
+
+[dependencies]
+kind_parameters      = { git = "git@gitlab.larc.nasa.gov:singleterry/kind_parameters.git"      }
+band_function        = { git = "git@gitlab.larc.nasa.gov:singleterry/band_function.git"        }
+box_muller           = { git = "git@gitlab.larc.nasa.gov:singleterry/box_muller.git"           }
+interpolation        = { git = "git@gitlab.larc.nasa.gov:singleterry/interpolation.git"        }
+my_random_number     = { git = "git@gitlab.larc.nasa.gov:singleterry/my_random_number.git"     }
+rigidity             = { git = "git@gitlab.larc.nasa.gov:singleterry/rigidity.git"             }
+sort                 = { git = "git@gitlab.larc.nasa.gov:singleterry/sort.git"                 }
+
+[dev-dependencies]
+cla                  = { git = "git@gitlab.larc.nasa.gov:singleterry/cla.git"                  }
+log_distribution     = { git = "git@gitlab.larc.nasa.gov:singleterry/log_distribution.git"     }
+poisson_distribution = { git = "git@gitlab.larc.nasa.gov:singleterry/poisson_distribution.git" }
