@@ -37,6 +37,8 @@ Contains
 !
     Call OD%Interpolation ( CE, Sorted_F(CL,:), SE )
 !
+    Deallocate ( Sorted_F )
+!
   End Procedure Interpolate_Output
 !
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -73,6 +75,8 @@ Contains
     Write ( unit=LU, fmt=1 ) 1, OD%Number, 1, 6
     Write ( unit=LU, fmt=2 ) zero, OD%F_OLTARIS, zero, zero, zero, zero
     Close ( unit=LU )
+!
+    Deallocate ( zero )
 !
 1   Format ( 4I7 )
 2   Format ( :, 5(1x,1pe14.7) )
