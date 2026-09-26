@@ -105,11 +105,6 @@ Contains
     Real(KIND=rkind), Allocatable, Dimension(:) :: lCE, lSE, lF
     Type ( Interpolation_Data )                 :: ID
 !
-! Set algorithm and order
-!
-    Call ID%set_Algorithm ( ID%Lagrange )
-    Call ID%set_Order ( 1 )
-!
 ! Log of CE%E (X data)
 !
     Allocate ( lCE(CE%Number) )
@@ -129,25 +124,30 @@ Contains
 !
     OD%Number = SE%Number
 !
+    If ( ID%set_algorithm ( ID%Lagrange )  .and.  ID%set_function ( lCE, lF )  .and.  ID%set_order ( 1 ) ) Then
+!
 ! Interpolate Mean Fluences
 !
-    If ( Allocated ( OD%F_OLTARIS ) ) Deallocate ( OD%F_OLTARIS )
-    Allocate ( OD%F_OLTARIS(OD%Number) )
-!
-    Call ID%set_function ( lCE, lF )
-!
-    Do i = 1, OD%Number
-       OD%F_OLTARIS(i) = 10.0_rkind ** ID%Lagrange_Interpolate ( lSE(i) )
-    End Do
+       If ( Allocated ( OD%F_OLTARIS ) ) Deallocate ( OD%F_OLTARIS )
+       Allocate ( OD%F_OLTARIS(OD%Number) )
+       Do i = 1, OD%Number
+          OD%F_OLTARIS(i) = 10.0_rkind ** ID%Interpolate ( lSE(i) )
+       End Do
 !
 ! Deallocate local memory
 !
-    Deallocate ( lF, lCE, lSE )
+       Deallocate ( lF, lCE, lSE )
 !
 ! Fill the Energy values
 !
-    If ( Allocated ( OD%E_OLTARIS ) ) Deallocate ( OD%E_OLTARIS )
-    Allocate ( OD%E_OLTARIS(OD%Number), Source=SE%E )
+       If ( Allocated ( OD%E_OLTARIS ) ) Deallocate ( OD%E_OLTARIS )
+       Allocate ( OD%E_OLTARIS(OD%Number), Source=SE%E )
+!
+    Else
+!
+       Error Stop "Interpolation: set_algorithm or set_function or set_order failed"
+!
+    End If
 !    
   End Procedure Interpolation
 !
