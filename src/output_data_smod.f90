@@ -124,7 +124,7 @@ Contains
 !
     OD%Number = SE%Number
 !
-    If ( ID%set_algorithm ( ID%Lagrange )  .and.  ID%set_function ( lCE, lF )  .and.  ID%set_order ( 1 ) ) Then
+    If ( ID%set_Algorithm_Lagrange()  .and.  ID%set_function ( lCE, lF )  .and.  ID%set_order ( 1 ) ) Then
 !
 ! Interpolate Mean Fluences
 !
