@@ -29,9 +29,13 @@ Contains
 !
     Allocate ( Sorted_F(Max_History,CE%Number), Source=F )
 !
-    Do i = 1, CE%Number
-       Call SD%sort_data ( Sorted_F(:,i) )
-    End Do
+    If ( SD%set_Method ( SD%get_Quick_Sort() ) ) Then
+       Do i = 1, CE%Number
+          Sorted_F(:,i) = SD%sort_data ( Sorted_F(:,i) )
+       End Do
+    Else
+       Error Stop "Interpolate_Output: set_Method for Quick sorting failed"
+    End If
 !
     CL = real(Max_History) * ( P / 100.0_rkind )
 !
@@ -65,7 +69,7 @@ Contains
     Write (*,'(3a)') 'Writing -', trim(OD%FILE), '-'
     Open ( newunit=LU, file=OD%FILE, status='replace' )
     Do i = 1, OD%Number
-       Write (LU,*) OD%E_OLTARIS(i), OD%F_OLTARIS(i)
+       Write (LU,'(1pe14.7)') OD%E_OLTARIS(i), OD%F_OLTARIS(i)
     End Do
     Close ( unit=LU )
 !
