@@ -6,6 +6,8 @@ Submodule ( channel_energy_data_mod ) channel_energy_data_smod
 !
 Contains
 !
+!====================================================================================================
+!
   Module Procedure Read_Channel_Energies
 !
 !****************************************************************************************************
@@ -29,11 +31,16 @@ Contains
     Type ( Rigidity_Data )          :: RD
 !
 !****************************************************************************************************
+! Assume failure
+!****************************************************************************************************
+!
+    Success = .false.
+!
+!****************************************************************************************************
 ! Read in and allocate Channel bin energies: E (MeV)
 !****************************************************************************************************
 !
-    CE%FILE = 'channel_energies.dat'
-    Open ( newunit=LU, file=CE%FILE, status='old' )
+    Open ( newunit=LU, file=FILE, status='old' )
     Read ( unit=LU, fmt=* ) n
     Allocate ( E(n) )
     Do i = 1, n
@@ -59,6 +66,86 @@ Contains
 !
     Deallocate ( E )
 !
+    Success = .true.
+!
   End Procedure Read_Channel_Energies
+!
+!====================================================================================================
+!
+  Module Procedure get_Number
+     num = CE%Number
+  End Procedure get_Number
+!
+!====================================================================================================
+!
+  Module Procedure get_E_array
+     Allocate ( array(CE%Number), source=CE%E )
+  End Procedure get_E_array
+!
+  Module Procedure get_E_element
+     If ( ( index .lt. 1 )  .or.  ( index .gt. CE%Number ) ) Then
+        Error Stop "get_E_element: input index is not between 1 and CE%Number"
+     Else
+        element = CE%E(index)
+     End If
+  End Procedure get_E_element
+!
+!====================================================================================================
+!
+  Module Procedure get_Elow_array
+     Allocate ( array(CE%Number), source=CE%Elow )
+  End Procedure get_Elow_array
+!
+  Module Procedure get_Elow_element
+     If ( ( index .lt. 1 )  .or.  ( index .gt. CE%Number ) ) Then
+        Error Stop "get_Elow_element: input index is not between 1 and CE%Number"
+     Else
+        element = CE%Elow(index)
+     End If
+  End Procedure get_Elow_element
+!
+!====================================================================================================
+!
+  Module Procedure get_Ehigh_array
+     Allocate ( array(CE%Number), source=CE%Ehigh )
+  End Procedure get_Ehigh_array
+!
+  Module Procedure get_Ehigh_element
+     If ( ( index .lt. 1 )  .or.  ( index .gt. CE%Number ) ) Then
+        Error Stop "get_Ehigh_element: input index is not between 1 and CE%Number"
+     Else
+        element = CE%Ehigh(index)
+     End If
+  End Procedure get_Ehigh_element
+!
+!====================================================================================================
+!
+  Module Procedure get_Rlow_array
+     Allocate ( array(CE%Number), source=CE%Rlow )
+  End Procedure get_Rlow_array
+!
+  Module Procedure get_Rlow_element
+     If ( ( index .lt. 1 )  .or.  ( index .gt. CE%Number ) ) Then
+        Error Stop "get_Rlow_element: input index is not between 1 and CE%Number"
+     Else
+        element = CE%Rlow(index)
+     End If
+  End Procedure get_Rlow_element
+!
+!====================================================================================================
+!
+  Module Procedure get_Rhigh_array
+     Allocate ( array(CE%Number), source=CE%Rhigh )
+  End Procedure get_Rhigh_array
+!
+  Module Procedure get_Rhigh_element
+     If ( ( index .lt. 1 )  .or.  ( index .gt. CE%Number ) ) Then
+        Error Stop "get_Rhigh_element: input index is not between 1 and CE%Number"
+     Else
+        element = CE%Rhigh(index)
+     End If
+  End Procedure get_Rhigh_element
+!
+!====================================================================================================
 !
 End Submodule channel_energy_data_smod

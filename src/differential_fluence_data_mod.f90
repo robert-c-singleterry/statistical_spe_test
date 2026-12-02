@@ -12,46 +12,47 @@ Module differential_fluence_data_mod
   Public :: Differential_Fluence_Data
 !
   Type Differential_Fluence_Data
+!
+     Private
+!
   Contains
-    Procedure, Private :: Differential_Fluence
-    Procedure          :: Differential_SML_Fluence, Differential_ESP_Fluence, Differential_NRM_Fluence
+!
+     Procedure, Private ::                             Differential_SML_Fluence, Differential_ESP_Fluence, Differential_NRM_Fluence
+     Generic,   Public  :: set_Differential_Fluence => Differential_SML_Fluence, Differential_ESP_Fluence, Differential_NRM_Fluence
+!
   End Type Differential_Fluence_Data
 !
   Interface
 !
-     Module Function Differential_Fluence ( DF, J0, Gamma1, Gamma2, R0, R1, E1, R2, E2 ) Result ( ans )
-       Implicit None
-       Class ( Differential_Fluence_Data ), Intent(inout) :: DF
-       Real(KIND=rkind),                    Intent(in)    :: J0, Gamma1, Gamma2, R0, R1, R2, E1, E2     
-       Real(KIND=rkind)                                   :: ans
-     End Function Differential_Fluence
-!
-     Module Subroutine Differential_SML_Fluence ( DF, name, CE )
+     Module Function Differential_SML_Fluence ( DF, name, CE ) Result ( Success )
        Use channel_energy_data_mod
        Use small_gle_data_mod
        Implicit None
        Class ( Differential_Fluence_Data ), Intent(inout) :: DF
        Type ( Small_GLE_Data ),             Intent(inout) :: name
        Type ( Channel_Energy_Data ),        Intent(in)    :: CE
-     End Subroutine Differential_SML_Fluence
+       Logical                                            :: Success
+     End Function Differential_SML_Fluence
 !
-     Module Subroutine Differential_ESP_Fluence ( DF, name, CE )
+     Module Function Differential_ESP_Fluence ( DF, name, CE ) Result ( Success )
        Use channel_energy_data_mod
        Use esp_gle_data_mod
        Implicit None
        Class ( Differential_Fluence_Data ), Intent(inout) :: DF
        Type ( ESP_GLE_Data ),               Intent(inout) :: name
        Type ( Channel_Energy_Data ),        Intent(in)    :: CE
-     End Subroutine Differential_ESP_Fluence
+       Logical                                            :: Success
+     End Function Differential_ESP_Fluence
 !
-     Module Subroutine Differential_NRM_Fluence ( DF, name, CE )
+     Module Function Differential_NRM_Fluence ( DF, name, CE ) Result ( Success )
        Use channel_energy_data_mod
        Use normal_gle_data_mod
        Implicit None
        Class ( Differential_Fluence_Data ), Intent(inout) :: DF
        Type ( Normal_GLE_Data ),            Intent(inout) :: name
        Type ( Channel_Energy_Data ),        Intent(in)    :: CE
-     End Subroutine Differential_NRM_Fluence
+       Logical                                            :: Success
+     End Function Differential_NRM_Fluence
 !
   End Interface
 !

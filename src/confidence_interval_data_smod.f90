@@ -6,6 +6,8 @@ Submodule ( confidence_interval_data_mod ) confidence_interval_data_smod
 !
 Contains
 !
+!====================================================================================================
+!
   Module Procedure Read_Confidence_Interval_Data
 !
 !****************************************************************************************************
@@ -17,8 +19,9 @@ Contains
 !
      Integer :: i, LU
 !
-     CI%FILE = 'CI.dat'
-     Open ( newunit=LU, file=CI%FILE, status='old' )
+     Success = .false.
+!
+     Open ( newunit=LU, file=FILE, status='old' )
      Read ( unit=LU, fmt=* ) CI%Number
      Allocate ( CI%CI(CI%Number) )
      Do i = 1, CI%Number
@@ -26,6 +29,30 @@ Contains
      End Do
      Close ( unit=LU )
 !
+     Success = .true.
+!
   End Procedure Read_Confidence_Interval_Data
+!
+!====================================================================================================
+!
+  Module Procedure get_Number
+     num = CI%Number
+  End Procedure get_Number
+!
+!====================================================================================================
+!
+  Module Procedure get_CI_array
+     Allocate ( array(CI%Number), source=CI%CI )
+  End Procedure get_CI_array
+!
+  Module Procedure get_CI_element
+     If ( ( idx .lt. 1 )  .or.  ( idx .gt. CI%Number ) ) Then
+        Error Stop "get_CI_element: input index less than 1 or greater than CI%Number"
+     Else
+        element = CI%CI(idx)
+     End If
+  End Procedure get_CI_element
+!
+!====================================================================================================
 !
 End Submodule confidence_interval_data_smod

@@ -1,4 +1,9 @@
-Executing Model 2 with ta and tq =  6  3
+Active years =  6
+Using the 2 component model with active and quiet years =  6  3
+The number of Monte Carlo Histories is     100000
+The file for the Channel Energies     is -Data/channel_energies.dat-
+The file for the OLTARIS SPE Energies is -Data/spe_energy.dat-
+The file for the Confidence Intervals is -Data/CI.dat-
 Writing -tylka_50.00_a06_q03.prn-
 Writing -tylka_50.00_a06_q03.dat-
 Writing -tylka_60.00_a06_q03.prn-

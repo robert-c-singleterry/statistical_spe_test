@@ -18,18 +18,41 @@ Module spe_energy_data_mod
 !****************************************************************************************************
 !
   Type SPE_Energy_Data
+!
+     Private
+!
      Integer(KIND=ikind)                         :: Number
      Real(KIND=rkind), Allocatable, Dimension(:) :: E
-     Character(LEN=1024)                         :: FILE
+!
   Contains
-     Procedure :: Read_SPE_Energies
+!
+     Procedure, Public  :: Read_SPE_Energies
+     Procedure, Public  :: get_Number
+     Procedure, Public  :: get_E
+!
   End Type SPE_Energy_Data
 !
   Interface
-     Module Subroutine Read_SPE_Energies ( SE )
+!
+     Module Function Read_SPE_Energies ( SE, FILE ) Result ( Success )
        Implicit None
        Class ( SPE_Energy_Data ), Intent(out) :: SE
-     End Subroutine Read_SPE_Energies
+       Character(LEN=*),          Intent(in)  :: FILE
+       Logical                                :: Success
+     End Function Read_SPE_Energies
+!
+     Module Pure Function get_Number ( SE ) Result ( num )
+       Implicit None
+       Class ( SPE_Energy_Data ), Intent(in) :: SE
+       Integer(KIND=ikind)                   :: num
+     End Function get_Number
+!
+     Module Pure Function get_E ( SE ) Result ( array )
+       Implicit None
+       Class ( SPE_Energy_Data ),       Intent(in) :: SE
+       Real(KIND=rkind), Allocatable, Dimension(:) :: array
+     End Function get_E
+!
   End Interface
 !
 End Module spe_energy_data_mod
