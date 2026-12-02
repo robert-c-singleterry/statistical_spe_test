@@ -58,10 +58,12 @@ Program test
   Character(LEN=1024) :: CEFILE, SEFILE, CIFILE
 !
 !****************************************************************************************************
+! arg   - the argument number from the command line
 ! Error - True when no command line arguments are supplied
 !****************************************************************************************************
 !
-  Logical :: Error
+  Integer(KIND=ikind) :: arg
+  Logical             :: Error
 !
 !****************************************************************************************************
 ! CLAD - Command line interface
