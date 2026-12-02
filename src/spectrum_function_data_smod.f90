@@ -1,6 +1,4 @@
 Submodule ( spectrum_function_data_mod ) spectrum_function_data_smod
-!
-  Use kind_parameters_mod
 !	
   Implicit None
 !

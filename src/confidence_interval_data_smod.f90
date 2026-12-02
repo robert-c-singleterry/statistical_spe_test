@@ -1,7 +1,5 @@
 Submodule ( confidence_interval_data_mod ) confidence_interval_data_smod
 !
-  Use kind_parameters_mod
-!
   Implicit None
 !
 Contains

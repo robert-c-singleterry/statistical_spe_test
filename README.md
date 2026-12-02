@@ -6,33 +6,60 @@ A solar proton fluence model based on ground level enhancement observations; J. 
 
 Known inputs and known outputs are used.  This cannot be used to generate a specific SPE based on input.  Three files are needed to impliment this model.  This testing algorithm is very complex and many details will not be given here.  See the statistical_spe project for a simplier view of the algorithm.
 
-This projects is highly incomplete to make OOP compatible.  See the left to do section below.
 
 # Objects Created
 
 Objects created
+- statistical_spe_data_mod
 
 Public functions
+- Statisical_SPE ( ta, tq, Max_History, CEFILE, SEFILE, CIFILE )
+   * ta          - ikind: the active years for the 1 or 2-component models
+   * tq          - ikind: the quite years for the 2-component model
+   * Max_History - ikind: the number of Monte Carlo histories used
+   * CEFILE      - char: the name of the complete file name for the channel energies
+   * SEFILE      - char: the name of the complete file name for the OLTARIS SPE energies
+   * CIFILE      - char: the name of the complete file name for the confidence interval values to predict
+   * Result      - log: a flag that is .true. if successful and .false. if not
 
-Public suborutines
+Public subroutines
+- none
 
 Public data
+- none
 
 # Use
 
-To complex for enumeration here.  See the statistical_spe project for futher details.
+```fortran
+Use kind_parameters_mod
+Use statisical_spe_data_mod
+!
+Integer(KIND=ikind)          :: ta, tq, Max_History
+Character(LEN=1024)          :: CEFILE, SEFILE, CIFILE
+Type ( Statisical_SPE_Data ) :: SSD
+!
+! Create ta, tq, Max_History, CEFILE, SEFILE, and CIFILE
+!
+If ( .not. SSD%Statistical_SPE ( ta, tq, Max_History, CEFILE, SEFILE, CIFILE ) ) Then
+   Wrror Stop "Statistical_SPE failed"
+End If
+```
 
 # Called Objects
 
-Not complete
+- kind_parameters_mod
+- band_function_data_mod
+- box_muller_data_mod
+- interpolation_data_mod
+- rigidity_data_mod
+- sort_data_mod
+- log_distribution_data_mod
+- poisson_distribution_data_mod
 
 # Testing
 
-Set inputs and set outputs. Highly incomplete.
+Checked against the reference article.
 
 # Left to do
 
-1. move all data and procedures to private in all modules and create accessors when needed
-2. move all file names to Data and make them inputs to the code by CLAD or by input file
-3. create a single module that inputs the file names and active/quite days and outputs the fluences for a single confidence interval
-4. major upgrade to current OOP practices
+1. TBD

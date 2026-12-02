@@ -1,7 +1,5 @@
 Submodule ( small_gle_data_mod ) small_gle_data_smod
 !
-  Use kind_parameters_mod
-!
   Implicit None
 !
 Contains

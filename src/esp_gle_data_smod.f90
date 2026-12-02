@@ -1,7 +1,5 @@
 Submodule ( esp_gle_data_mod ) esp_gle_data_smod
 !
-  Use kind_parameters_mod
-!
   Implicit None
 !
 Contains

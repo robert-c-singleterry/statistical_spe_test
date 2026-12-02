@@ -1,6 +1,4 @@
 Submodule ( output_data_mod ) output_data_smod
-!
-  Use kind_parameters_mod
 !	
   Implicit None
 !

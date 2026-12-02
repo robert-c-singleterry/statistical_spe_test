@@ -1,7 +1,5 @@
 Submodule ( channel_energy_data_mod ) channel_energy_data_smod
 !
-  Use kind_parameters_mod
-!
   Implicit None
 !
 Contains

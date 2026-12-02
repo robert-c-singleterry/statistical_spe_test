@@ -45,10 +45,9 @@ Program test
 ! cta      - First command line argument: Number of active years
 ! ctq      - Second command line arugment: Number of quiet years
 ! chistory - Third command line argument: Number of histories to run
-! ctemp    - Temporary variable
 !****************************************************************************************************
 !
-  Character(LEN=64) :: cta, ctq, chistory, ctemp
+  Character(LEN=64) :: cta, ctq, chistory
 !
 !****************************************************************************************************
 ! CEFILE - Channel Energy file
@@ -71,15 +70,6 @@ Program test
 !
   Type ( Command_Line_Argument_Data ) :: CLAD
   Type ( Statistical_SPE_Data  )      :: SSD
-!
-!****************************************************************************************************
-! TEST variables
-!****************************************************************************************************
-!
-  Integer(KIND=ikind)                           :: LU, interval, channel, arg
-  Real(KIND=rkind)                              :: dum
-  Real(KIND=rkind), Allocatable, Dimension(:,:) :: Check_F_OLTARIS
-  Character(LEN=1024)                           :: FILE
 !
 !****************************************************************************************************
 ! Read in command line arguments

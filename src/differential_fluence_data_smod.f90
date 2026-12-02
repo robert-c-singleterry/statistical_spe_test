@@ -1,7 +1,5 @@
 Submodule ( differential_fluence_data_mod ) differential_fluence_data_smod
 !
-  Use kind_parameters_mod
-!
   Implicit None
 !
 Contains

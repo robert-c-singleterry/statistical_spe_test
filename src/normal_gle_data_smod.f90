@@ -1,7 +1,5 @@
 Submodule ( normal_gle_data_mod ) normal_gle_data_smod
 !
-  Use kind_parameters_mod
-!
   Implicit None
 !
 Contains
