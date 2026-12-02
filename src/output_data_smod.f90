@@ -7,14 +7,18 @@ Contains
 !====================================================================================================
 !
   Module Procedure Allocate_EF_OLTARIS
+     Success = .false.
      Allocate ( OD%E_OLTARIS(idx1,idx2), source=0.0_rkind )
      Allocate ( OD%F_OLTARIS(idx1,idx2), source=0.0_rkind )
+     Success = .true.
   End Procedure Allocate_EF_OLTARIS
 !
 !====================================================================================================
 !
   Module Procedure Deallocate_EF_OLTARIS
+     Success = .false.
      Deallocate ( OD%E_OLTARIS, OD%F_OLTARIS )
+     Success = .true.
   End Procedure Deallocate_EF_OLTARIS
 !
 !====================================================================================================

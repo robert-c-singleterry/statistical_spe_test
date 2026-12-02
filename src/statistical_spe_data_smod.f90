@@ -341,8 +341,9 @@ Contains
 !
      Success = .false.
 !
-     If ( SSD%OD%Allocate_EF_OLTARIS ( SSD%SE%get_Number(), SSD%CI%get_Number() ) ) Then
+     If ( .not. SSD%OD%Allocate_EF_OLTARIS ( SSD%SE%get_Number(), SSD%CI%get_Number() ) ) Then
         Write ( *, '(a)' ) 'Write_Data: OD%Allocate_EF_OLTARIS failed'
+        Return
      End If
 !
      If ( .not. SSD%OD%Interpolate_Output ( SSD%Max_History, SSD%CI%get_CI(), SSD%CE%get_E(), SSD%Fluence, SSD%SE%get_E() ) ) Then
@@ -355,8 +356,9 @@ Contains
         Return
      End If
 !
-     If ( SSD%OD%Deallocate_EF_OLTARIS() ) Then
+     If ( .not. SSD%OD%Deallocate_EF_OLTARIS() ) Then
         Write ( *, '(a)' ) 'Write_Data: OD%Deallocate_EF_OLTARIS failed'
+        Return
      End If
 !
      Success = .true.
